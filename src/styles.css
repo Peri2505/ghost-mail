@@ -554,6 +554,119 @@ body::after {
   filter: brightness(1.2);
 }
 
+#start-btn.pressed {
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+  filter: brightness(0.9);
+}
+
+#start-btn:focus-visible,
+.start-item:focus-visible {
+  outline: 2px dashed var(--accent-green);
+  outline-offset: 2px;
+}
+
+/* ===== Start menu ===== */
+#start-menu {
+  position: fixed;
+  left: 8px;
+  bottom: calc(var(--taskbar-height) - 2px);
+  z-index: 200;
+  display: flex;
+  min-width: 260px;
+  background: var(--bg-window);
+  border: 2px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5), 0 0 20px rgba(123, 45, 139, 0.5);
+}
+
+#start-menu[hidden] {
+  display: none;
+}
+
+.start-menu-side {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  background: linear-gradient(to top, var(--accent-purple), #2a0a40);
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  padding: 10px 6px;
+  letter-spacing: 2px;
+}
+
+.start-menu-items {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  flex: 1;
+}
+
+.start-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--text-mono);
+  font-size: 13px;
+  padding: 8px 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.start-item:hover,
+.start-item:focus {
+  background: var(--accent-purple);
+  color: #fff;
+}
+
+.start-sep {
+  height: 0;
+  border-top: 1px solid var(--bevel-dark);
+  border-bottom: 1px solid var(--bevel-mid);
+  margin: 4px 2px;
+}
+
+/* ===== Info windows (About / How it works) ===== */
+.info-window {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 150;
+  max-width: 520px;
+  width: calc(100% - 24px);
+  max-height: calc(100vh - var(--taskbar-height) - 24px);
+  overflow-y: auto;
+}
+
+.info-window[hidden] {
+  display: none;
+}
+
+.info-content {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.info-content p {
+  margin: 0 0 10px;
+}
+
+.help-list {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+
+.help-list li {
+  margin-bottom: 6px;
+}
+
+.v-safe { color: var(--accent-green); font-weight: bold; }
+.v-susp { color: var(--accent-amber); font-weight: bold; }
+.v-poss { color: var(--accent-red-light); font-weight: bold; }
+
 #taskbar-clock {
   margin-left: auto;
   font-size: 10px;

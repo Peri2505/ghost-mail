@@ -105,9 +105,63 @@
 
   </div><!-- /#desktop -->
 
+  <!-- Info windows opened from the Start menu -->
+  <div id="about-window" class="window info-window" role="dialog" aria-modal="false" aria-labelledby="about-title" hidden>
+    <div class="window-titlebar">
+      <span class="window-title" id="about-title">👻 About Ghost Mail</span>
+      <div class="window-controls">
+        <button class="window-btn info-close" aria-label="Close About window">✕</button>
+      </div>
+    </div>
+    <div class="window-content info-content">
+      <p><strong>Ghost Mail</strong> v1.0 · GhostOS 95</p>
+      <p>Paste a suspicious email or text message and Boo the ghost checks it for scam signs, then explains every red flag in plain language.</p>
+      <p>🔒 Everything runs in your browser. Your message never leaves your device. The only network call is an optional domain-age lookup that sends just the domain name.</p>
+      <p>Made by Aiperi Moldobaeva for Kiroween 2026 · Built spec-first with Kiro · MIT license</p>
+      <button class="btn btn-primary info-ok">OK</button>
+    </div>
+  </div>
+
+  <div id="help-window" class="window info-window" role="dialog" aria-modal="false" aria-labelledby="help-title" hidden>
+    <div class="window-titlebar">
+      <span class="window-title" id="help-title">❓ How Boo checks messages</span>
+      <div class="window-controls">
+        <button class="window-btn info-close" aria-label="Close How it works window">✕</button>
+      </div>
+    </div>
+    <div class="window-content info-content">
+      <ul class="help-list">
+        <li><strong>Lookalike domains</strong>: paypa1.com, rnicrosoft.com, Cyrillic letters disguised as Latin</li>
+        <li><strong>Link tricks</strong>: the text shows one site but the link goes to another</li>
+        <li><strong>Sender spoofing</strong>: a brand name from the wrong domain, or a Reply-To that goes elsewhere</li>
+        <li><strong>SPF / DKIM / DMARC</strong>: failed email authentication checks</li>
+        <li><strong>Scam language</strong>: urgency, threats, requests for passwords, fees or gift cards</li>
+        <li><strong>Dangerous attachments</strong>: .exe files and tricks like invoice.pdf.exe</li>
+        <li><strong>Brand-new domains</strong>: sites registered in the last 30 days</li>
+      </ul>
+      <p>Each red flag adds 10–30 points. 0–19 = <span class="v-safe">SAFE</span>, 20–59 = <span class="v-susp">SUSPICIOUS</span>, 60+ = <span class="v-poss">POSSESSED</span>.</p>
+      <button class="btn btn-primary info-ok">Got it!</button>
+    </div>
+  </div>
+
+  <!-- Start menu -->
+  <div id="start-menu" role="menu" aria-labelledby="start-btn" hidden>
+    <div class="start-menu-side" aria-hidden="true">GhostOS 95</div>
+    <div class="start-menu-items">
+      <button role="menuitem" class="start-item" data-action="about">👻 About Ghost Mail</button>
+      <button role="menuitem" class="start-item" data-action="help">❓ How Boo checks messages</button>
+      <div class="start-sep" role="separator"></div>
+      <button role="menuitem" class="start-item" data-action="sample-safe">🕊️ Sample: Safe</button>
+      <button role="menuitem" class="start-item" data-action="sample-suspicious">🕵️ Sample: Suspicious</button>
+      <button role="menuitem" class="start-item" data-action="sample-possessed">😈 Sample: Possessed</button>
+      <div class="start-sep" role="separator"></div>
+      <a role="menuitem" class="start-item" href="https://github.com/Peri2505/ghost-mail" target="_blank" rel="noopener noreferrer">💻 Source code on GitHub</a>
+    </div>
+  </div>
+
   <!-- Taskbar -->
   <div id="taskbar" role="navigation" aria-label="GhostOS taskbar">
-    <button id="start-btn" aria-label="Start menu">👻 Start</button>
+    <button id="start-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="start-menu">👻 Start</button>
     <span id="taskbar-clock" aria-label="Current time" aria-live="off"></span>
   </div>
 

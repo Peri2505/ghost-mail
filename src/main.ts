@@ -4,6 +4,7 @@ import { showProgress, renderResult, hideResult } from './ui/render.js';
 import { safeSample } from './samples/safe.js';
 import { suspiciousSample } from './samples/suspicious.js';
 import { possessedSample } from './samples/possessed.js';
+import { initStartMenu, type SampleName } from './ui/startMenu.js';
 
 const MAX_BYTES = 200 * 1024; // 200 KB
 
@@ -80,17 +81,27 @@ fileInput.addEventListener('change', () => {
 });
 
 // ===== Sample buttons =====
-document.getElementById('sample-safe')?.addEventListener('click', () => {
-  messageInput.value = safeSample;
+const SAMPLES: Record<SampleName, string> = {
+  safe: safeSample,
+  suspicious: suspiciousSample,
+  possessed: possessedSample,
+};
+
+function loadSample(name: SampleName): void {
+  messageInput.value = SAMPLES[name];
   sizeWarning.style.display = 'none';
+}
+
+(Object.keys(SAMPLES) as SampleName[]).forEach((name) => {
+  document.getElementById(`sample-${name}`)?.addEventListener('click', () => loadSample(name));
 });
-document.getElementById('sample-suspicious')?.addEventListener('click', () => {
-  messageInput.value = suspiciousSample;
-  sizeWarning.style.display = 'none';
-});
-document.getElementById('sample-possessed')?.addEventListener('click', () => {
-  messageInput.value = possessedSample;
-  sizeWarning.style.display = 'none';
+
+// ===== Start menu =====
+initStartMenu(document, {
+  onSample: (name) => {
+    loadSample(name);
+    exorciseBtn.focus();
+  },
 });
 
 // ===== Main exorcise flow =====

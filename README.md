@@ -14,9 +14,11 @@ No account, no install, no server. Everything runs in your browser. The message 
 - **Link mismatches** — visible text shows one domain, the href goes somewhere else
 - **Sender spoofing** — brand name in display name but wrong sending domain; Reply-To pointing elsewhere
 - **Authentication failures** — SPF, DKIM, DMARC `fail` results from email headers
-- **Scam language** — urgency, threats, credential requests, gift-card asks, prize claims
+- **Scam language** — urgency, threats, credential requests, small fee payments, gift-card asks, prize claims
 - **Dangerous attachments** — `.exe .scr .js .vbs .bat .cmd .iso .html .docm .xlsm` and double extensions like `invoice.pdf.exe`
 - **Domain age** — optional RDAP lookup flags domains registered less than 30 days ago
+
+The GhostOS 95 **Start menu** (bottom left) has an About window, a "How Boo checks messages" guide, sample shortcuts and a link to this repo — all keyboard accessible (arrow keys, Enter, Esc).
 
 ---
 
@@ -25,7 +27,7 @@ No account, no install, no server. Everything runs in your browser. The message 
 ```bash
 npm install
 npm run dev      # Vite dev server at http://localhost:5173/ghost-mail/
-npm test         # Vitest (81 tests, ~1 s)
+npm test         # Vitest (93 tests, ~1 s)
 npm run build    # TypeScript check + Vite production build → dist/
 ```
 
