@@ -249,6 +249,12 @@ body::after {
   pointer-events: none;
 }
 
+/* Keyboard users: show focus on the visible label when the hidden input is focused. */
+#file-label:has(+ #file-input:focus-visible) {
+  outline: 2px dashed var(--accent-green);
+  outline-offset: 2px;
+}
+
 /* ===== Buttons ===== */
 .btn {
   font-family: 'Press Start 2P', monospace;
