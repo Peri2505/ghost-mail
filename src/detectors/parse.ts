@@ -1,4 +1,5 @@
 import type { Link, Message } from './types.js';
+import { decodeBody, decodeEncodedWords, stripStyleAndScript } from './mime.js';
 
 /** Extract the registrable domain from a URL string. Returns null on failure. */
 export function extractDomain(raw: string): string | null {
@@ -60,7 +61,7 @@ function extractHtmlLinks(text: string): Link[] {
   let m: RegExpExecArray | null;
   while ((m = anchorRe.exec(text)) !== null) {
     const href = m[1].trim();
-    const rawText = m[2].replace(/<[^>]{0,200}>/g, '').trim();
+    const rawText = m[2].replace(/<[^>]{0,2000}>/g, '').trim();
     links.push({ text: rawText, href, domain: extractDomain(href) });
   }
   return links;
@@ -132,9 +133,12 @@ function splitHeadersBody(raw: string): { headers: string; body: string } {
 export function parse(raw: string): Message {
   try {
     const isEmail = hasHeaders(raw);
-    const { headers, body } = isEmail ? splitHeadersBody(raw) : { headers: '', body: raw };
+    const split = isEmail ? splitHeadersBody(raw) : { headers: '', body: raw };
+    const headers = split.headers;
+    // Decode quoted-printable / base64 / multipart so scam text and links are visible.
+    const body = isEmail ? stripStyleAndScript(decodeBody(headers, split.body)) : split.body;
 
-    const fromValue = getHeader(headers, 'From');
+    const fromValue = decodeEncodedWords(getHeader(headers, 'From'));
     const { name: fromName, address: fromAddress, domain: fromDomain } = parseFrom(fromValue);
 
     const replyToValue = getHeader(headers, 'Reply-To');
@@ -143,7 +147,7 @@ export function parse(raw: string): Message {
     const returnPathValue = getHeader(headers, 'Return-Path');
     const returnPathDomain = returnPathValue ? domainFromEmailHeader(returnPathValue) : null;
 
-    const subject = getHeader(headers, 'Subject');
+    const subject = decodeEncodedWords(getHeader(headers, 'Subject'));
     const authResults = getHeader(headers, 'Authentication-Results');
 
     // Links: HTML anchors first, then bare URLs in body (anchors take priority)
@@ -152,7 +156,7 @@ export function parse(raw: string): Message {
     const bareLinks = extractBareUrls(body).filter((l) => !anchorHrefs.has(l.href));
     const links: Link[] = [...anchorLinks, ...bareLinks];
 
-    const attachments = extractAttachments(raw);
+    const attachments = extractAttachments(raw).map(decodeEncodedWords);
 
     return {
       fromName,
