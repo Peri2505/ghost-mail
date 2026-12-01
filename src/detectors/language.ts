@@ -69,6 +69,17 @@ const CATEGORIES: Category[] = [
     ],
   },
   {
+    id: 'language:fee',
+    title: 'Small fee or payment request',
+    explanation: 'The message asks you to pay a small fee (customs, redelivery, shipping) to release a parcel or service. Scammers use tiny amounts so you hand over your card details without thinking.',
+    tip: 'Check the delivery status on the carrier\'s official website or app. Never pay a fee through a link in a text or email.',
+    severity: 2,
+    patterns: [
+      /\bpay\b[^.\n]{0,30}\bfees?\b/i,
+      /(?:customs|redelivery|re-delivery|shipping|handling)\s+fee/i,
+    ],
+  },
+  {
     id: 'language:gift-card',
     title: 'Gift card payment request',
     explanation: 'The message requests payment or reimbursement via gift cards, which is a scam method used to avoid traceability.',

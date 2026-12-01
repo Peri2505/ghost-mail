@@ -62,3 +62,11 @@ describe('language detector', () => {
     expect(f).toHaveLength(0);
   });
 });
+
+describe('fee requests', () => {
+  it('flags a small customs-fee request', async () => {
+    const { parse } = await import('./parse.js');
+    const ids = language(parse('Your parcel is held. Pay the outstanding customs fee of £1.49 to release it.')).map((f) => f.id);
+    expect(ids).toContain('language:fee');
+  });
+});
