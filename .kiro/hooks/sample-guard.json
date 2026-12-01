@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [{
+    "name": "Keep samples fictional",
+    "description": "Sample scam messages must not use real company names, logos or real people.",
+    "trigger": "PostFileSave",
+    "matcher": "src/samples/.*",
+    "action": {
+      "type": "agent",
+      "prompt": "Check the saved sample message. It must use only fictional companies, people and domains (for example 'Bluefin Bank', 'shellship.example'). Replace any real brand or real person name with a fictional one."
+    }
+  }]
+}

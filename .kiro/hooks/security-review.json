@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [{
+    "name": "Security review for UI code",
+    "description": "When UI code is saved, ask the agent to check it against the secure-coding steering rules.",
+    "trigger": "PostFileSave",
+    "matcher": "src/(ui/.*|main)\\.ts$",
+    "action": {
+      "type": "agent",
+      "prompt": "Review the file that was just saved against .kiro/steering/security.md. Flag any use of innerHTML, insertAdjacentHTML or outerHTML with message content, any fetching or opening of links from the message, and any regex with nested quantifiers on user input. If you find a problem, fix it and explain the fix in one sentence. If it is clean, reply only 'Boo approves: no ghosts found.'"
+    }
+  }]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "hooks": [{
+    "name": "Run tests when a detector changes",
+    "description": "Every saved detector or test file triggers the full Vitest + fast-check suite, so a broken property is caught immediately.",
+    "trigger": "PostFileSave",
+    "matcher": "src/detectors/.*\\.ts$",
+    "timeout": 120,
+    "action": { "type": "command", "command": "npm test --silent" }
+  }]
+}
