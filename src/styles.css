@@ -1,0 +1,597 @@
+/* ===== Ghost Mail – GhostOS 95 ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  /* Spooky purple/green palette */
+  --bg-desktop: #0a0a1a;
+  --bg-window: #1a0a2e;
+  --bg-window-dark: #120820;
+  --accent-purple: #7b2d8b;
+  --accent-purple-light: #c060e0;
+  --accent-green: #39ff14;
+  --accent-green-dim: #1a7a05;
+  --accent-amber: #ffb300;
+  --accent-red: #cc0033;
+  --accent-red-light: #ff4466;
+  --text-primary: #e8e0f0;
+  --text-secondary: #a090c0;
+  --text-mono: 'Courier New', monospace;
+
+  /* Bevel colours */
+  --bevel-light: #c090e0;
+  --bevel-dark: #2a0a40;
+  --bevel-mid: #5a1a7a;
+
+  /* Taskbar */
+  --taskbar-bg: #12001e;
+  --taskbar-height: 40px;
+
+  /* Windows */
+  --titlebar-bg: linear-gradient(90deg, #5a1a7a 0%, #9b3dab 50%, #5a1a7a 100%);
+  --titlebar-height: 24px;
+
+  /* Safe / suspicious / possessed */
+  --safe-color: #39ff14;
+  --suspicious-color: #ffb300;
+  --possessed-color: #ff4466;
+}
+
+/* ===== Reset & base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--text-mono);
+  font-size: 12px;
+  background-color: var(--bg-desktop);
+  color: var(--text-primary);
+  position: relative;
+  user-select: none;
+}
+
+/* ===== CRT scanline overlay ===== */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.18) 2px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  animation: crt-flicker 8s infinite;
+}
+
+@keyframes crt-flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.92; }
+  97% { opacity: 1; }
+  98% { opacity: 0.95; }
+}
+
+/* ===== Desktop ===== */
+#desktop {
+  position: fixed;
+  inset: 0 0 var(--taskbar-height) 0;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Background stars */
+#desktop::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 var(--taskbar-height) 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(200,160,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 65%, rgba(200,160,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 10%, rgba(200,160,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 40%, rgba(200,160,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 80%, rgba(200,160,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 90%, rgba(200,160,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 55%, rgba(200,160,255,0.5) 0%, transparent 100%),
+    radial-gradient(2px 2px at 80% 15%, rgba(255,255,255,0.3) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== Beveled window ===== */
+.window {
+  background-color: var(--bg-window);
+  border: 2px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  box-shadow:
+    inset 1px 1px 0 var(--bevel-light),
+    inset -1px -1px 0 var(--bevel-dark),
+    0 0 20px rgba(123, 45, 139, 0.4);
+  position: relative;
+  z-index: 1;
+  min-width: 300px;
+  max-width: 640px;
+  width: 100%;
+}
+
+.window-titlebar {
+  background: var(--titlebar-bg);
+  height: var(--titlebar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  border-bottom: 2px solid var(--bevel-mid);
+}
+
+.window-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  color: #fff;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window-controls {
+  display: flex;
+  gap: 3px;
+}
+
+.window-btn {
+  width: 14px;
+  height: 14px;
+  border: 1px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  background: var(--bg-window);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7px;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.window-content {
+  padding: 12px;
+}
+
+/* ===== Main input window ===== */
+#main-window {
+  flex: 0 0 auto;
+}
+
+.app-subtitle {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* ===== Textarea / drop zone ===== */
+#drop-zone {
+  border: 2px dashed var(--accent-purple);
+  padding: 4px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+#drop-zone.drag-over {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+}
+
+#message-input {
+  width: 100%;
+  min-height: 160px;
+  background-color: #0d0520;
+  color: var(--accent-green);
+  border: none;
+  padding: 8px;
+  font-family: var(--text-mono);
+  font-size: 11px;
+  resize: vertical;
+  outline: none;
+  caret-color: var(--accent-green);
+  display: block;
+}
+
+#message-input::placeholder {
+  color: var(--accent-green-dim);
+}
+
+#drop-hint {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 4px 0 2px;
+  pointer-events: none;
+}
+
+/* ===== File input ===== */
+#file-label {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+}
+
+#file-label:hover {
+  color: var(--accent-purple-light);
+}
+
+#file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  padding: 6px 10px;
+  border: 2px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  background-color: var(--bg-window);
+  color: var(--text-primary);
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: filter 0.1s;
+}
+
+.btn:hover {
+  filter: brightness(1.3);
+}
+
+.btn:active {
+  border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark);
+  filter: brightness(0.9);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--accent-purple);
+  color: #fff;
+  font-size: 8px;
+  padding: 8px 14px;
+}
+
+.btn-sample {
+  font-size: 6px;
+  padding: 5px 8px;
+  background-color: var(--bg-window-dark);
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.sample-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.sample-label {
+  font-size: 9px;
+  color: var(--text-secondary);
+  align-self: center;
+}
+
+/* ===== Size warning ===== */
+#size-warning {
+  display: none;
+  color: var(--accent-red-light);
+  font-size: 10px;
+  padding: 4px 0;
+}
+
+/* ===== Privacy note ===== */
+.privacy-note {
+  font-size: 9px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 8px;
+  border-top: 1px solid var(--bevel-mid);
+  padding-top: 6px;
+}
+
+/* ===== Progress window ===== */
+#progress-window {
+  display: none;
+  flex: 0 0 auto;
+}
+
+#progress-window.visible {
+  display: block;
+}
+
+.progress-track {
+  height: 16px;
+  background: #0d0520;
+  border: 2px solid var(--bevel-mid);
+  margin: 10px 0 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-purple) 0px,
+    var(--accent-purple) 10px,
+    var(--accent-purple-light) 10px,
+    var(--accent-purple-light) 12px
+  );
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+.progress-msg {
+  font-size: 10px;
+  color: var(--accent-green);
+  min-height: 14px;
+  animation: blink-cursor 1s step-end infinite;
+}
+
+@keyframes blink-cursor {
+  50% { opacity: 0.7; }
+}
+
+/* ===== Result window ===== */
+#result-window {
+  display: none;
+  flex: 0 0 auto;
+}
+
+#result-window.visible {
+  display: block;
+}
+
+/* ===== Boo character ===== */
+#boo-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#boo-svg {
+  flex-shrink: 0;
+  animation: boo-float 3s ease-in-out infinite;
+}
+
+@keyframes boo-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+#speech-bubble {
+  position: relative;
+  padding: 10px 12px;
+  border: 2px solid var(--accent-purple-light);
+  border-radius: 2px;
+  background-color: var(--bg-window-dark);
+  flex: 1;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+#speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  bottom: 16px;
+  border: 6px solid transparent;
+  border-right-color: var(--accent-purple-light);
+}
+
+#speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  bottom: 17px;
+  border: 5px solid transparent;
+  border-right-color: var(--bg-window-dark);
+}
+
+.verdict-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  margin-bottom: 4px;
+  display: block;
+  text-shadow: 0 0 8px currentColor;
+}
+
+.verdict-safe { color: var(--safe-color); }
+.verdict-suspicious { color: var(--suspicious-color); }
+.verdict-possessed { color: var(--possessed-color); }
+
+.verdict-score {
+  font-size: 9px;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ===== Findings list ===== */
+#findings-list {
+  list-style: none;
+}
+
+.finding-item {
+  margin-bottom: 6px;
+  border: 1px solid var(--bevel-mid);
+  background: var(--bg-window-dark);
+}
+
+.finding-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 10px;
+}
+
+.finding-summary:hover {
+  background: rgba(123, 45, 139, 0.2);
+}
+
+.finding-summary:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: -2px;
+}
+
+.skulls {
+  font-size: 11px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.finding-title {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+.finding-details {
+  padding: 6px 10px 8px;
+  border-top: 1px solid var(--bevel-dark);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.finding-explanation {
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.finding-evidence {
+  font-family: var(--text-mono);
+  background: #0a0014;
+  padding: 4px 6px;
+  margin: 4px 0;
+  border-left: 2px solid var(--accent-purple);
+  color: var(--accent-green);
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.finding-tip {
+  color: var(--accent-amber);
+}
+
+.finding-tip::before {
+  content: '💡 ';
+}
+
+/* ===== Taskbar ===== */
+#taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--taskbar-height);
+  background-color: var(--taskbar-bg);
+  border-top: 2px solid var(--bevel-mid);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 8px;
+  z-index: 100;
+}
+
+#start-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 5px 10px;
+  background: var(--accent-purple);
+  border: 2px solid;
+  border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#start-btn:hover {
+  filter: brightness(1.2);
+}
+
+#taskbar-clock {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-family: var(--text-mono);
+  letter-spacing: 1px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  #desktop {
+    padding: 8px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .window {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #boo-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #speech-bubble::before,
+  #speech-bubble::after {
+    display: none;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+}
+
+@media (min-width: 360px) and (max-width: 639px) {
+  .window {
+    max-width: 100%;
+  }
+}

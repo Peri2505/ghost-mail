@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghost Mail – Exorcise your inbox</title>
+  <meta name="description" content="A retro GhostOS 95 scam checker. Paste a suspicious email or text message and let Boo find the red flags." />
+</head>
+<body>
+  <!-- Desktop area -->
+  <div id="desktop" role="main">
+
+    <!-- Main input window -->
+    <div id="main-window" class="window" role="region" aria-label="Ghost Mail input">
+      <div class="window-titlebar">
+        <span class="window-title">👻 Ghost Mail – Exorcise your inbox</span>
+        <div class="window-controls" aria-hidden="true">
+          <button class="window-btn" tabindex="-1">_</button>
+          <button class="window-btn" tabindex="-1">□</button>
+          <button class="window-btn" tabindex="-1">✕</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <p class="app-subtitle">GhostOS 95 • Scam Detection Suite v1.0</p>
+
+        <!-- Sample buttons -->
+        <div class="sample-row">
+          <span class="sample-label">Load sample:</span>
+          <button id="sample-safe" class="btn btn-sample" aria-label="Load safe sample email">🕊️ Safe</button>
+          <button id="sample-suspicious" class="btn btn-sample" aria-label="Load suspicious sample message">🕵️ Suspicious</button>
+          <button id="sample-possessed" class="btn btn-sample" aria-label="Load possessed sample email">😈 Possessed</button>
+        </div>
+
+        <!-- Drop zone / textarea -->
+        <div id="drop-zone" role="region" aria-label="Drop zone for email files">
+          <textarea
+            id="message-input"
+            aria-label="Paste your email or text message here"
+            aria-describedby="drop-hint"
+            placeholder="Paste a suspicious email or text message here…&#10;&#10;Or drop a .eml / .txt file onto this box."
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+          ></textarea>
+          <p id="drop-hint">Drop a .eml or .txt file here</p>
+        </div>
+
+        <!-- Size warning / Boo messages -->
+        <div id="size-warning" role="alert" aria-live="polite"></div>
+
+        <!-- Controls -->
+        <div class="controls-row">
+          <button id="exorcise-btn" class="btn btn-primary" aria-label="Analyse message for scam indicators">
+            🔮 Exorcise!
+          </button>
+          <label id="file-label" for="file-input">
+            📎 Open file…
+          </label>
+          <input
+            id="file-input"
+            type="file"
+            accept=".eml,.txt,text/plain"
+            aria-label="Select an email or text file"
+          />
+        </div>
+
+        <!-- Privacy note -->
+        <p class="privacy-note">
+          🔒 Your message never leaves this device. All analysis runs in your browser.
+        </p>
+      </div>
+    </div>
+
+    <!-- Progress window -->
+    <div id="progress-window" class="window" role="status" aria-live="polite" aria-label="Analysis progress">
+      <div class="window-titlebar">
+        <span class="window-title">⚙️ Boo is analysing…</span>
+        <div class="window-controls" aria-hidden="true">
+          <button class="window-btn" tabindex="-1">_</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill"></div>
+        </div>
+        <p class="progress-msg">Starting scan…</p>
+      </div>
+    </div>
+
+    <!-- Result window -->
+    <div id="result-window" class="window" role="region" aria-label="Analysis results" aria-live="polite">
+      <div class="window-titlebar">
+        <span class="window-title">📋 Verdict</span>
+        <div class="window-controls" aria-hidden="true">
+          <button class="window-btn" tabindex="-1">_</button>
+          <button class="window-btn" tabindex="-1">□</button>
+          <button class="window-btn" tabindex="-1">✕</button>
+        </div>
+      </div>
+      <div class="window-content">
+        <div id="boo-container"></div>
+        <ul id="findings-list" aria-label="Detected findings"></ul>
+      </div>
+    </div>
+
+  </div><!-- /#desktop -->
+
+  <!-- Taskbar -->
+  <div id="taskbar" role="navigation" aria-label="GhostOS taskbar">
+    <button id="start-btn" aria-label="Start menu">👻 Start</button>
+    <span id="taskbar-clock" aria-label="Current time" aria-live="off"></span>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

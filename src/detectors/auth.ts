@@ -1,0 +1,43 @@
+import type { Finding, Message } from './types.js';
+
+export function auth(msg: Message): Finding[] {
+  const findings: Finding[] = [];
+  const ar = msg.authResults.toLowerCase();
+
+  if (!ar) return findings;
+
+  if (/spf\s*=\s*fail/.test(ar)) {
+    findings.push({
+      id: 'auth:spf-fail',
+      severity: 2,
+      title: 'SPF authentication failed',
+      explanation: 'The sending mail server is not authorised to send email on behalf of this domain.',
+      tip: 'Legitimate senders pass SPF checks. A failure suggests the email may not have come from who it claims.',
+      evidence: msg.authResults,
+    });
+  }
+
+  if (/dkim\s*=\s*fail/.test(ar)) {
+    findings.push({
+      id: 'auth:dkim-fail',
+      severity: 2,
+      title: 'DKIM signature invalid',
+      explanation: 'The email\'s cryptographic signature does not match, meaning it may have been altered in transit or forged.',
+      tip: 'DKIM failures on important emails (banks, payment services) are a strong warning sign.',
+      evidence: msg.authResults,
+    });
+  }
+
+  if (/dmarc\s*=\s*fail/.test(ar)) {
+    findings.push({
+      id: 'auth:dmarc-fail',
+      severity: 3,
+      title: 'DMARC policy failed',
+      explanation: 'The domain owner\'s anti-spoofing policy rejected this email, which strongly suggests it was forged.',
+      tip: 'Do not reply to or act on this email. Contact the company directly using contact details from their official website.',
+      evidence: msg.authResults,
+    });
+  }
+
+  return findings;
+}
