@@ -18,7 +18,7 @@ No account, no install, no server. Everything runs in your browser. The message 
 - **Dangerous attachments** — `.exe .scr .js .vbs .bat .cmd .iso .html .docm .xlsm` and double extensions like `invoice.pdf.exe`
 - **Domain age** — optional RDAP lookup flags domains registered less than 30 days ago
 
-The GhostOS 95 **Start menu** (bottom left) has an About window, a "How Boo checks messages" guide, sample shortcuts and a link to this repo — all keyboard accessible (arrow keys, Enter, Esc).
+The GhostOS 95 **Start menu** (bottom left) has an About window, a "How Boo checks messages" guide, sample shortcuts and a link to this repo — all keyboard accessible (arrow keys, Enter, Esc). The window buttons work too: minimize to the taskbar, maximize (or double-click the title bar), and close — a desktop icon brings Ghost Mail back.
 
 ---
 
@@ -27,7 +27,7 @@ The GhostOS 95 **Start menu** (bottom left) has an About window, a "How Boo chec
 ```bash
 npm install
 npm run dev      # Vite dev server at http://localhost:5173/ghost-mail/
-npm test         # Vitest (93 tests, ~1 s)
+npm test         # Vitest (103 tests, ~1 s)
 npm run build    # TypeScript check + Vite production build → dist/
 ```
 

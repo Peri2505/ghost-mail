@@ -5,6 +5,7 @@ import { safeSample } from './samples/safe.js';
 import { suspiciousSample } from './samples/suspicious.js';
 import { possessedSample } from './samples/possessed.js';
 import { initStartMenu, type SampleName } from './ui/startMenu.js';
+import { initWindows } from './ui/windows.js';
 
 const MAX_BYTES = 200 * 1024; // 200 KB
 
@@ -96,9 +97,13 @@ function loadSample(name: SampleName): void {
   document.getElementById(`sample-${name}`)?.addEventListener('click', () => loadSample(name));
 });
 
+// ===== Window controls (minimize / maximize / close) =====
+const windows = initWindows(document);
+
 // ===== Start menu =====
 initStartMenu(document, {
   onSample: (name) => {
+    windows.restore('main-window');
     loadSample(name);
     exorciseBtn.focus();
   },
@@ -141,6 +146,7 @@ async function exorcise(): Promise<void> {
     showProgress(true, 'All done!', 100);
     await delay(400);
     showProgress(false);
+    windows.restore('result-window');
     renderResult(result);
   } catch (err) {
     showProgress(false);

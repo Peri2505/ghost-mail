@@ -14,10 +14,10 @@
     <div id="main-window" class="window" role="region" aria-label="Ghost Mail input">
       <div class="window-titlebar">
         <span class="window-title">👻 Ghost Mail – Exorcise your inbox</span>
-        <div class="window-controls" aria-hidden="true">
-          <button class="window-btn" tabindex="-1">_</button>
-          <button class="window-btn" tabindex="-1">□</button>
-          <button class="window-btn" tabindex="-1">✕</button>
+        <div class="window-controls">
+          <button class="window-btn" data-win="minimize" aria-label="Minimize Ghost Mail" title="Minimize">_</button>
+          <button class="window-btn" data-win="maximize" aria-label="Maximize Ghost Mail" title="Maximize" aria-pressed="false">□</button>
+          <button class="window-btn" data-win="close" aria-label="Close Ghost Mail" title="Close">✕</button>
         </div>
       </div>
       <div class="window-content">
@@ -75,9 +75,6 @@
     <div id="progress-window" class="window" role="status" aria-live="polite" aria-label="Analysis progress">
       <div class="window-titlebar">
         <span class="window-title">⚙️ Boo is analysing…</span>
-        <div class="window-controls" aria-hidden="true">
-          <button class="window-btn" tabindex="-1">_</button>
-        </div>
       </div>
       <div class="window-content">
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
@@ -91,10 +88,10 @@
     <div id="result-window" class="window" role="region" aria-label="Analysis results" aria-live="polite">
       <div class="window-titlebar">
         <span class="window-title">📋 Verdict</span>
-        <div class="window-controls" aria-hidden="true">
-          <button class="window-btn" tabindex="-1">_</button>
-          <button class="window-btn" tabindex="-1">□</button>
-          <button class="window-btn" tabindex="-1">✕</button>
+        <div class="window-controls">
+          <button class="window-btn" data-win="minimize" aria-label="Minimize Verdict" title="Minimize">_</button>
+          <button class="window-btn" data-win="maximize" aria-label="Maximize Verdict" title="Maximize" aria-pressed="false">□</button>
+          <button class="window-btn" data-win="close" aria-label="Close Verdict" title="Close">✕</button>
         </div>
       </div>
       <div class="window-content">
@@ -102,6 +99,12 @@
         <ul id="findings-list" aria-label="Detected findings"></ul>
       </div>
     </div>
+
+    <!-- Desktop icon: shown when the main window is closed -->
+    <button id="desktop-icon" class="desktop-icon" aria-label="Open Ghost Mail" hidden>
+      <span class="desktop-icon-img" aria-hidden="true">👻</span>
+      <span class="desktop-icon-label">Ghost Mail</span>
+    </button>
 
   </div><!-- /#desktop -->
 
@@ -162,6 +165,7 @@
   <!-- Taskbar -->
   <div id="taskbar" role="navigation" aria-label="GhostOS taskbar">
     <button id="start-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="start-menu">👻 Start</button>
+    <div id="taskbar-tasks" aria-label="Minimized windows"></div>
     <span id="taskbar-clock" aria-label="Current time" aria-live="off"></span>
   </div>
 
