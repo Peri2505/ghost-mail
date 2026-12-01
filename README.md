@@ -25,7 +25,7 @@ No account, no install, no server. Everything runs in your browser. The message 
 ```bash
 npm install
 npm run dev      # Vite dev server at http://localhost:5173/ghost-mail/
-npm test         # Vitest (79 tests, ~1 s)
+npm test         # Vitest (80 tests, ~1 s)
 npm run build    # TypeScript check + Vite production build → dist/
 ```
 
