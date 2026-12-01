@@ -14,8 +14,10 @@ export function extractDomain(raw: string): string | null {
 
 /** Pull the first header value for a given name (case-insensitive). */
 function getHeader(headers: string, name: string): string {
-  const re = new RegExp(`^${name}:\\s*(.+?)(?=\\r?\\n(?!\\s)|$)`, 'im');
-  const m = headers.match(re);
+  // Unfold RFC 5322 folded headers (CRLF followed by whitespace continues the line).
+  const unfolded = headers.replace(/\r?\n[ \t]+/g, ' ');
+  const re = new RegExp(`^${name}:[ \\t]*(.+)$`, 'im');
+  const m = unfolded.match(re);
   return m ? m[1].trim() : '';
 }
 

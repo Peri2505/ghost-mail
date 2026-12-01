@@ -38,6 +38,8 @@ const CATEGORIES: Category[] = [
     severity: 2,
     patterns: [
       /(?:legal\s+)?action\s+will\s+be\s+taken/i,
+      /legal\s+action/i,
+      /(?:has|have)\s+been\s+(?:suspended|locked|frozen|disabled)/i,
       /arrest(?:ed)?/i,
       /prosecute[d]?/i,
       /(?:account|service)\s+(?:will\s+be\s+)?suspended/i,
@@ -57,6 +59,7 @@ const CATEGORIES: Category[] = [
     severity: 3,
     patterns: [
       /(?:verify|confirm|update|provide|enter|submit)\s+(?:your\s+)?(?:password|pin|credentials?|login|username)/i,
+      /(?:verify|confirm|provide|enter|submit)[^.\n]{0,40}\b(?:credentials?|password|pin|account\s+number)\b/i,
       /social\s+security\s+number/i,
       /(?:credit|debit)\s+card\s+(?:number|details)/i,
       /bank\s+account\s+(?:number|details)/i,

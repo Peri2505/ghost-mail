@@ -128,3 +128,21 @@ describe('parse – edge cases', () => {
     expect(() => parse(big)).not.toThrow();
   });
 });
+
+describe('folded headers', () => {
+  it('unfolds a multi-line Authentication-Results header', () => {
+    const raw = [
+      'From: a@example.com',
+      'Authentication-Results: mx.example.com;',
+      '  spf=fail (bad sender);',
+      '  dmarc=fail (p=REJECT)',
+      'Subject: hi',
+      '',
+      'body',
+    ].join('\n');
+    const msg = parse(raw);
+    expect(msg.authResults).toContain('spf=fail');
+    expect(msg.authResults).toContain('dmarc=fail');
+    expect(msg.subject).toBe('hi');
+  });
+});
