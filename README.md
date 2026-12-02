@@ -4,6 +4,8 @@ A browser-only scam checker with a resurrected 90s desktop interface. Paste a su
 
 **[🔮 Live demo → peri2505.github.io/ghost-mail](https://peri2505.github.io/ghost-mail/)**
 
+Works with real emails: download a message as `.eml` (Gmail: ⋮ → Download message) and open it — quoted-printable, base64 and multipart messages are decoded.
+
 No account, no install, no server. Everything runs in your browser. The message never leaves your device.
 
 ---
@@ -13,8 +15,9 @@ No account, no install, no server. Everything runs in your browser. The message 
 - **Lookalike domains** — homoglyphs, Cyrillic/Greek substitutions, digit swaps, punycode IDNs (`paypa1.com`, `rnicrosoft.com`, `аpple.com`)
 - **Link mismatches** — visible text shows one domain, the href goes somewhere else
 - **Sender spoofing** — brand name in display name but wrong sending domain; Reply-To pointing elsewhere
-- **Authentication failures** — SPF, DKIM, DMARC `fail` results from email headers
+- **Authentication failures** — SPF, DKIM, DMARC `fail` results from email headers; ARC-aware, so mail forwarded through a list/group isn't treated as forged
 - **Scam language** — urgency, threats, credential requests, small fee payments, gift-card asks, prize claims
+- **Cold sales spam** — SEO / "Google ranking" pitches sent from free email accounts, plus fake "final follow-up" pressure
 - **Dangerous attachments** — `.exe .scr .js .vbs .bat .cmd .iso .html .docm .xlsm` and double extensions like `invoice.pdf.exe`
 - **Domain age** — optional RDAP lookup flags domains registered less than 30 days ago
 
@@ -27,7 +30,7 @@ The GhostOS 95 **Start menu** (bottom left) has an About window, a "How Boo chec
 ```bash
 npm install
 npm run dev      # Vite dev server at http://localhost:5173/ghost-mail/
-npm test         # Vitest (112 tests, ~1 s)
+npm test         # Vitest (121 tests, ~1 s)
 npm run build    # TypeScript check + Vite production build → dist/
 ```
 

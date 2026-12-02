@@ -6,6 +6,7 @@ import { sender } from './sender.js';
 import { auth } from './auth.js';
 import { language } from './language.js';
 import { attachments } from './attachments.js';
+import { coldPitch } from './coldPitch.js';
 import { domainAge } from './domainAge.js';
 import { score } from './score.js';
 
@@ -35,6 +36,7 @@ export function analyseSync(raw: string): AnalysisResult {
     ...auth(message),
     ...language(message),
     ...attachments(message),
+    ...coldPitch(message),
   ];
   const findings = dedup(allFindings);
   const verdict = score(findings);
@@ -57,6 +59,7 @@ export async function analyse(
     ...auth(message),
     ...language(message),
     ...attachments(message),
+    ...coldPitch(message),
   ];
 
   onProgress?.('Consulting the domain registry…');

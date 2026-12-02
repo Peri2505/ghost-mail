@@ -1,0 +1,136 @@
+Delivered-To: user@example.com
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@list-example.gappssmtp.com header.s=demo;
+       arc=pass (i=3 spf=pass spfdomain=gmail.com dkim=pass dkdomain=gmail.com dmarc=pass fromdomain=gmail.com);
+       spf=none (google.com: group@list.example does not designate permitted sender hosts) smtp.mailfrom=group@list.example;
+       dmarc=fail (p=NONE sp=QUARANTINE dis=NONE arc=pass) header.from=gmail.com
+Return-Path: <group@list.example>
+MIME-Version: 1.0
+From: Demo Sender <seo.sender.demo@gmail.com>
+Subject: Re: {{Google Top Ranking Offer..}}
+To: group@list.example
+Content-Type: multipart/alternative; boundary="000000000000b6f5bf066118a571"
+List-ID: <group.list.example>
+
+--000000000000b6f5bf066118a571
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+This will be my final follow-up, as I haven't heard back from you yet.
+
+Would you like me to send you a brief website report with pricing? Simply
+reply *"Interested"* or *"Send Cost"*, and I'll share the details.
+
+Thanks & Regards,
+The e-Marketing=E2=84=A2
+
+On Fri, Nov 20, 2026 at 7:51=E2=80=AFPM Demo Sender <seo.sender.demo@gmail=
+.com>
+wrote:
+
+> Hi,
+>
+>
+> I noticed a few areas where your website could improve its search
+> performance.
+>
+>
+> We can help boost Google visibility, improve keyword rankings, and bring
+> more visitors.
+>
+>
+> *Interested? Reply Send Cost for pricing details.*
+>
+>
+> Thanks & Regards,
+>
+> The e-Marketing=E2=84=A2
+>
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to group+unsubscribe@list.example.
+
+--000000000000b6f5bf066118a571
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><p class=3D"gmail-MsoNoSpacing" style=3D"margin:0cm;font-s=
+ize:12pt;font-family:Calibri,sans-serif"><span style=3D"font-size:13pt;font=
+-family:Georgia,serif">Hello,</span></p>
+
+<p class=3D"gmail-MsoNoSpacing" style=3D"margin:0cm;font-size:12pt;font-fam=
+ily:Calibri,sans-serif"><span style=3D"font-size:13pt;font-family:Georgia,s=
+erif">This
+will be my final follow-up, as I haven&#39;t heard back from you yet.</span=
+></p>
+
+<p class=3D"gmail-MsoNoSpacing" style=3D"margin:0cm;font-size:12pt;font-fam=
+ily:Calibri,sans-serif"><span style=3D"font-size:13pt;font-family:Georgia,s=
+erif">Would
+you like me to send you a brief website report with pricing? Simply reply <=
+b>&quot;Interested&quot;</b>
+or <b>&quot;Send Cost&quot;</b>, and I&#39;ll share the details.</span></p>
+
+<p class=3D"gmail-MsoNoSpacing" style=3D"margin:0cm;font-size:12pt;font-fam=
+ily:Calibri,sans-serif"><span style=3D"font-size:13pt;font-family:Georgia,s=
+erif">Thanks
+&amp; Regards,<br>
+The e-Marketing=E2=84=A2</span></p></div><br><div class=3D"gmail_quote gmai=
+l_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Fri, Nov 20, 20=
+26 at 7:51=E2=80=AFPM Demo Sender &lt;<a href=3D"mailto:seo.sender.demo@gm=
+ail.com">seo.sender.demo@gmail.com</a>&gt; wrote:<br></div><blockquote clas=
+s=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid r=
+gb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><p style=3D"margin:0cm;f=
+ont-size:12pt;font-family:Calibri,sans-serif"><span style=3D"font-family:&q=
+uot;Bahnschrift SemiBold SemiConden&quot;,sans-serif">Hi,</span></p>
+
+<p style=3D"margin:0cm;font-size:12pt;font-family:Calibri,sans-serif"><br><=
+/p>
+
+<p style=3D"margin:0cm;font-size:12pt;font-family:Calibri,sans-serif"><span=
+ style=3D"font-family:&quot;Bahnschrift SemiBold SemiConden&quot;,sans-seri=
+f">I
+noticed a few areas where your website could improve its search performance=
+.</span></p>
+
+<p style=3D"margin:0cm;font-size:12pt;font-family:Calibri,sans-serif"><br><=
+/p>
+
+<p style=3D"margin:0cm;font-size:12pt;font-family:Calibri,sans-serif"><span=
+ style=3D"font-family:&quot;Bahnschrift SemiBold SemiConden&quot;,sans-seri=
+f">We
+can help boost Google visibility, improve keyword rankings, and bring more
+visitors.</span></p>
+
+<p style=3D"margin:0cm;font-size:12pt;font-family:Calibri,sans-serif"><br><=
+/p>
+
+<p style=3D"margin:0cm;font-size:12pt;font-family:Calibri,sans-serif"><b><s=
+pan style=3D"font-family:&quot;Bahnschrift SemiBold SemiConden&quot;,sans-s=
+erif">Interested?
+Reply Send Cost for pricing details.</span></b><span style=3D"font-family:&=
+quot;Bahnschrift SemiBold SemiConden&quot;,sans-serif"></span></p>
+
+<p style=3D"margin:0cm;font-size:12pt;font-family:Calibri,sans-serif"><br><=
+/p>
+
+<p style=3D"margin:0cm;font-size:12pt;font-family:Calibri,sans-serif"><span=
+ style=3D"font-family:&quot;Bahnschrift SemiBold SemiConden&quot;,sans-seri=
+f">Thanks
+&amp; Regards,</span></p>
+
+<p style=3D"margin:0cm;font-size:12pt;font-family:Calibri,sans-serif"><span=
+ style=3D"font-family:&quot;Bahnschrift SemiBold SemiConden&quot;,sans-seri=
+f">The
+e-Marketing=E2=84=A2</span></p></div>
+</blockquote></div>
+
+<p></p>
+
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to <a href=3D"mailto:group+unsubscribe@list.example">=
+group+unsubscribe@list.example</a>.<br />
+
+--000000000000b6f5bf066118a571--
