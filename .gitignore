@@ -2,3 +2,13 @@ node_modules/
 dist/
 .DS_Store
 *.log
+
+# Never publish personal files by accident
+.env
+.env.*
+*.mp4
+*.mov
+*.webm
+# Downloaded real emails stay private (only anonymized test fixtures are committed)
+*.eml
+!tests/fixtures/*.eml

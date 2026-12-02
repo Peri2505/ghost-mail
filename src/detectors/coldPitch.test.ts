@@ -12,7 +12,7 @@ const msg = (from: string, subject: string, body: string) =>
 
 describe('Cold sales spam', () => {
   it('flags an SEO pitch from a free email account', () => {
-    const ids = coldPitch(msg('Aubri <aubri123@gmail.com>', 'Google Top Ranking Offer', 'We can boost your traffic with SEO.')).map((f) => f.id);
+    const ids = coldPitch(msg('Sam <seo.offers.demo@gmail.com>', 'Google Top Ranking Offer', 'We can boost your traffic with SEO.')).map((f) => f.id);
     expect(ids).toContain('cold-pitch:free-mail');
   });
 
