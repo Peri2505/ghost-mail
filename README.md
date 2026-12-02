@@ -30,7 +30,7 @@ The GhostOS 95 **Start menu** (bottom left) has an About window, a "How Boo chec
 ```bash
 npm install
 npm run dev      # Vite dev server at http://localhost:5173/ghost-mail/
-npm test         # Vitest (121 tests, ~1 s)
+npm test         # Vitest (120 tests, ~1 s)
 npm run build    # TypeScript check + Vite production build → dist/
 ```
 
